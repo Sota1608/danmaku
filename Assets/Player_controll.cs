@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,6 +11,11 @@ public class Player_controll : MonoBehaviour
     Vector3 topRight;
     float moveX;
     float moveY;
+    float moveSpeed = 5f;
+    float normalSpeed = 5f;
+    float speedUp = 6f;
+    float speedUpDuration = 10f;
+    float speedUpTimer = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,6 +26,18 @@ public class Player_controll : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //スピードアイテムの処理
+        if(speedUpTimer > 0f)
+        {
+            speedUpTimer -= Time.deltaTime;
+
+            if(speedUpTimer <= 0f)
+            {
+                speedUpTimer = 0f;
+                moveSpeed = normalSpeed;
+            }
+        }
+
         moveX = 0;
         moveY = 0;
         //画面のサイズをワールドの座標に対応付け
@@ -52,13 +70,27 @@ public class Player_controll : MonoBehaviour
         move = move.normalized;
 
         Vector3 pos = transform.position;
-        pos.x += move.x*5.0f*Time.deltaTime;
+        pos.x += move.x*moveSpeed*Time.deltaTime;
         pos.x = Mathf.Clamp(pos.x, bottomLeft.x+halfSize.x, topRight.x-halfSize.x);
 
-        pos.y += move.y*5.0f*Time.deltaTime;
+        pos.y += move.y*moveSpeed*Time.deltaTime;
         pos.y = Mathf.Clamp(pos.y, bottomLeft.y+halfSize.y, topRight.y-halfSize.y);
 
         transform.position = pos;
 
+    }
+
+
+    //スピードアップ時の処理
+    public void SpeedUp()
+    {
+        moveSpeed = speedUp;
+        speedUpTimer = speedUpDuration;
+    }
+
+
+    public bool IsSpeedUp()
+    {
+        return speedUpTimer > 0f;
     }
 }

@@ -9,6 +9,7 @@ public class Player_shoot : MonoBehaviour
     float shotInterval = 0.5f;
     float snipeInterval = 1.4f;
     float currentInterval = 0.5f;
+    Player_controll playerControll;
     float timer = 0f;
     int BulletChange = 0;
     int lastBulletChange = -1;
@@ -17,6 +18,7 @@ public class Player_shoot : MonoBehaviour
     bool chargeJustShot = false;
     float chargeTime = 0f;
     float maxChargeTime = 1.8f;
+    float currentMaxChargeTime = 1.8f;
     float minSize = 0.3f;
     float maxSize = 1.2f;
     GameObject NormalBullet;
@@ -26,12 +28,26 @@ public class Player_shoot : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        playerControll = GetComponent<Player_controll>();
     }
 
     // Update is called once per frame
     void Update()
     {   
+        //スピードアップ時の球強化
+        if(playerControll.IsSpeedUp())
+        {
+            shotInterval = 0.5f * 0.9f;
+            snipeInterval = 1.4f * 0.9f;
+            maxChargeTime = 1.8f * 0.9f;
+        }
+        else
+        {
+            shotInterval = 0.5f;
+            snipeInterval = 1.4f;
+            maxChargeTime = 1.8f;
+        }
+
         //球の切り替え
         if(!isCharging)
         {
@@ -91,6 +107,7 @@ public class Player_shoot : MonoBehaviour
         {
             isCharging = true;
             chargeTime = 0f;
+            currentMaxChargeTime = maxChargeTime;
 
             chargingBullet = Instantiate(bulletPrefab[BulletChange], transform.position + Vector3.up, Quaternion.identity);
             chargingBullet.GetComponent<Bullet>().StartCharging();
@@ -100,9 +117,9 @@ public class Player_shoot : MonoBehaviour
         if(isCharging && Keyboard.current.spaceKey.isPressed)
         {
             chargingBullet.transform.position = transform.position + Vector3.up;
-            chargeTime = Mathf.Min(chargeTime + Time.deltaTime, maxChargeTime);
+            chargeTime = Mathf.Min(chargeTime + Time.deltaTime, currentMaxChargeTime);
 
-            float chargeRate = chargeTime / maxChargeTime;
+            float chargeRate = chargeTime / currentMaxChargeTime;
             chargingBullet.GetComponent<Bullet>().UpdateChargingEffect(chargeRate);
             float bulletSize = Mathf.Lerp(minSize, maxSize, chargeRate);
 
