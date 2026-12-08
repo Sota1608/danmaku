@@ -2,9 +2,12 @@ using UnityEngine;
 
 public class Enemy_Bullet_Shooter : MonoBehaviour
 {
-    public GameObject BulletPrefab;
-    public Transform FirePoint;
+    public GameObject bulletPrefab;
+    public Transform firePoint;
+    public float SpreadNum = 0.5f;
+
     public float interval = 1.0f;
+
     private float timer = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,13 +30,28 @@ public class Enemy_Bullet_Shooter : MonoBehaviour
 
     void Shoot()
     {
-        GameObject bullet = Instantiate(
-            BulletPrefab,
-            FirePoint.position,
-            Quaternion.identity
-        );
+        Vector2[] directions =
+        {
+            new Vector2(SpreadNum-0.5f, -1f),
+            new Vector2(0,-1f),
+            new Vector2(SpreadNum+0.5f, -1f)
+        };
 
-        Enemy_Bullet_Controller controller = bullet.GetComponent<Enemy_Bullet_Controller>();
-        controller.SetDirection(Vector2.down);
+        foreach (Vector2 direction in directions)
+        {
+            GameObject bullet = Instantiate(
+                bulletPrefab,
+                firePoint.position,
+                Quaternion.identity
+            );
+        Enemy_Bullet_Controller controller =
+            bullet.GetComponent<Enemy_Bullet_Controller>();
+
+        controller.SetDirection(direction);
+        }
     }
+
+        //Enemy_Bullet_Controller controller = bullet.GetComponent<Enemy_Bullet_Controller>();
+        //controller.SetDirection(Vector2.down);
+    //}
 }

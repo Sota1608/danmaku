@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &400481476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400481477}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &400481477
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400481476}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2061096400}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &608052475
 GameObject:
   m_ObjectHideFlags: 0
@@ -148,8 +179,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2061096400}
   - {fileID: 830639432}
+  - {fileID: 2061096400}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &830639431
@@ -196,8 +227,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 015ddf52fdd400540b409e2481b2fe89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Bullet_Shooter
-  BulletPrefab: {fileID: 5031061083104974041, guid: efb52d0b9e6893c4d995c5904fe8c6e5, type: 3}
-  FirePoint: {fileID: 2061096400}
+  bulletPrefab: {fileID: 5031061083104974041, guid: efb52d0b9e6893c4d995c5904fe8c6e5, type: 3}
+  firePoint: {fileID: 400481477}
+  SpreadNum: 0.1
   interval: 0.2
 --- !u!1 &1196238901
 GameObject:
@@ -366,7 +398,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 400481477}
   m_Father: {fileID: 608052476}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2061096401
@@ -441,7 +474,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdb97e0d5d0ff9c4bb1ff6a8be51715d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Controller
-  speed: 1
+  amplitude: 6
+  frequency: 1.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

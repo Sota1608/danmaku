@@ -1,16 +1,29 @@
 using UnityEngine;
 
-public class Enemy_Controller : MonoBehaviour
+public class EnemyController : MonoBehaviour
 {
-    public float speed = 2.0f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float amplitude = 3.0f;  // 左右の移動幅
+    public float frequency = 1.0f;  // 移動速度
+
+    private Vector3 startPosition;
+
     void Start()
     {
-
+        // 初期位置を保存
+        startPosition = transform.position;
     }
-    // Update is called once per frame
+
     void Update()
     {
-        transform.position += Vector3.down*speed*Time.deltaTime; 
+        // X座標だけを変化させる
+        float x = startPosition.x
+            + Mathf.Sin(Time.time * frequency) * amplitude;
+
+        // Y座標とZ座標は固定
+        transform.position = new Vector3(
+            x,
+            startPosition.y,
+            startPosition.z
+        );
     }
 }
