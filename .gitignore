@@ -1,4 +1,4 @@
-
+﻿
 # Unity .gitignore Template
 # Source: https://github.com/github/gitignore/blob/main/Unity.gitignore
 # Last synced: 2026-07-02
@@ -123,8 +123,6 @@ InitTestScene*.unity*
 /[Uu]serSettings/
 .vs/
 .vscode/
-.DS_Store
-Thumbs.db
 *.csproj
 *.sln
 *.slnx
