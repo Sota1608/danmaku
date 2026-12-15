@@ -6,6 +6,7 @@ using UnityEngine.InputSystem.Controls;
 public class Player_shoot : MonoBehaviour
 {
     public GameObject [] bulletPrefab;
+    public Transform chargePoint;
     float shotInterval = 0.5f;
     float snipeInterval = 1.4f;
     float currentInterval = 0.5f;
@@ -109,14 +110,14 @@ public class Player_shoot : MonoBehaviour
             chargeTime = 0f;
             currentMaxChargeTime = maxChargeTime;
 
-            chargingBullet = Instantiate(bulletPrefab[BulletChange], transform.position + Vector3.up, Quaternion.identity);
+            chargingBullet = Instantiate(bulletPrefab[BulletChange],  chargePoint.position + Vector3.up * (maxSize / 2f), Quaternion.identity);
             chargingBullet.GetComponent<Bullet>().StartCharging();
         }
 
         //チャージ中
         if(isCharging && Keyboard.current.spaceKey.isPressed)
         {
-            chargingBullet.transform.position = transform.position + Vector3.up;
+            chargingBullet.transform.position = chargePoint.position + Vector3.up * (maxSize / 2f);
             chargeTime = Mathf.Min(chargeTime + Time.deltaTime, currentMaxChargeTime);
 
             float chargeRate = chargeTime / currentMaxChargeTime;

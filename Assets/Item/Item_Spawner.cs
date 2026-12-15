@@ -3,8 +3,8 @@ using UnityEngine;
 public class Item_Spawner : MonoBehaviour
 {
     public GameObject[] itemPrefab;
-    private float minSpawnInterval = 15f;
-    private float maxSpawnInterval = 30f;
+    private float minSpawnInterval = 45f;
+    private float maxSpawnInterval = 60f;
     private float timer = 0f;
     private float spawnInterval;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
