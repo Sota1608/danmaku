@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int maxHP = 5;
+    public int maxHP = 10;
 
     private int currentHP;
 

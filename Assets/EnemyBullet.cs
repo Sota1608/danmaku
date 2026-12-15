@@ -11,6 +11,15 @@ public class EnemyBullet : MonoBehaviour
     {
         // 弾を下方向に動かす
         transform.position += Vector3.down * speed * Time.deltaTime;
+
+        // 枠外に出たら削除
+        Vector3 pos = transform.position;
+
+        if (pos.x < -7.899392f || pos.x > 7.78257f ||
+            pos.y < -4f || pos.y > 4f)
+        {
+            Destroy(gameObject);
+        }
     }
 
     // 他のCollider2Dに触れたとき
