@@ -5,6 +5,7 @@ public class Bullet : MonoBehaviour
 {
 
     public float speed = 8.0f;
+    public int damage = 1;
     Vector3 topRight;
     bool isLaunched = false;
     ParticleSystem chargeEffect;
@@ -34,11 +35,12 @@ public class Bullet : MonoBehaviour
         {
             var emission = chargeEffect.emission;
             emission.rateOverTime = Mathf.Lerp(4f, 16f, chargeRate);
+
+            var main = chargeEffect.main;
+            main.startSize = Mathf.Lerp(0.06f, 0.10f, chargeRate);
+            main.startColor = Color.Lerp(new Color(0.65f, 0.45f, 1f, 0.7f), new Color(0.8f, 0.7f, 1f, 1f), chargeRate);
         }
 
-        var main = chargeEffect.main;
-        main.startSize = Mathf.Lerp(0.06f, 0.10f, chargeRate);
-        main.startColor = Color.Lerp(new Color(0.65f, 0.45f, 1f, 0.7f), new Color(0.8f, 0.7f, 1f, 1f), chargeRate);
 
         if(chargeRate >= 1)
         {
@@ -90,5 +92,12 @@ public class Bullet : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+    }
+
+
+    //当たり判定
+    private void OerEnter2D(Collider2D collision)
+    {
+        Debug.Log("何かに当たりました");
     }
 }
