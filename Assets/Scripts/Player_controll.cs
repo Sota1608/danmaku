@@ -16,11 +16,17 @@ public class Player_controll : MonoBehaviour
     float speedUp = 6f;
     float speedUpDuration = 10f;
     float speedUpTimer = 0f;
+    public int maxHP = 10;
+    private int currentHP;
+    public GameOverManager gameOverManager;
+    private bool isDead = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
         halfSize = sr.bounds.extents;
+
+        currentHP = maxHP;
     }
 
     // Update is called once per frame
@@ -92,5 +98,24 @@ public class Player_controll : MonoBehaviour
     public bool IsSpeedUp()
     {
         return speedUpTimer > 0f;
+    }
+
+    //ダメージを受けたとき
+    public void TakeDamage(int damage)
+    {
+        if (isDead) return;
+
+        currentHP -= damage;
+
+        if(currentHP <= 0)
+        {
+            isDead = true;
+            gameObject.SetActive(false);
+        
+            if(gameOverManager != null)
+            {
+                gameOverManager.ShowGameOver();
+            }
+        }
     }
 }
