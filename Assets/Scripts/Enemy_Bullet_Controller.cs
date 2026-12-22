@@ -28,8 +28,25 @@ public class Enemy_Bullet_Controller : MonoBehaviour
         Destroy(gameObject);
         }
     }
+    
+
+
+
 
     private void OnTriggerEnter2D(Collider2D collision)
+{
+    Debug.Log("敵弾が何かに当たりました");
+
+    // Playerに当たったか確認
+    if (collision.CompareTag("Player"))
+    {
+        Debug.Log("敵弾がPlayerに当たりました");
+
+        // プレイヤーに当たった敵弾を消す
+        Destroy(gameObject);
+    }
+}
+/*    private void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("敵弾が何かに当たりました");
 
@@ -53,5 +70,11 @@ public class Enemy_Bullet_Controller : MonoBehaviour
             Destroy(gameObject);
         }
     }
+*/
+
+
+
+//動作に必要な一時的なコード
+    
 
 }
